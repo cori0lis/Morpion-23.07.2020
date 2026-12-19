@@ -1,67 +1,121 @@
-* { box-sizing: border-box }
-body {
-  margin: 0;
-  color: #f2f1ff;
-  background-color: #090c20;
-  background-image:
-    radial-gradient(ellipse at 50% 35%, #231d50 0%, transparent 65%),
-    radial-gradient(1px 1px at 28px 45px, #bac2ff 80%, transparent),
-    radial-gradient(1px 1px at 13px 10px, #8180af 80%, transparent);
-  background-size: auto, 93px 132px, 71px 97px;
-  min-height: 100vh;
-  font: 1rem/1.5 system-ui, sans-serif;
-  text-align: center;
+* {
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
 }
-main { width: min(100% - 2rem, 26rem); margin: 0 auto; padding-top: clamp(1.2rem, 5vh, 4rem) }
-h1 { font-size: clamp(1.6rem, 6vw, 2.45rem); line-height: 1.15; margin: 0; letter-spacing: -.04em }
-h1 span { color: #ffe486 }
-.teams, .actions, dl { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem 1.35rem }
-.teams { margin: .7rem 0; font-weight: 650 }
-.teams span:first-child, [data-mark="X"] { color: #9adfff }
-.teams span:last-child, [data-mark="O"] { color: #ffb1d5 }
-#status { font-size: 1.15rem; margin: 1.4rem 0 1rem; font-weight: 650 }
+
+body {
+  background: black url("stars.svg") repeat;
+  color: white;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  color: yellow;
+  margin-bottom: 1em;
+}
+
+#turn, #alert {
+  font-size: 1.5em;
+  font-weight: bold;
+  margin: .83em 0;
+}
+
+#player {
+  width: 3em;
+  border-radius: 10%;
+  border: dashed 2px magenta;
+  filter: invert(100%);
+}
+
+/* Reserve the turn icon's space after a draw. */
+#turn:has(#player[hidden]) {
+  min-height: 3.34em;
+  display: grid;
+  align-items: center;
+}
+
+#alert { color: yellow; }
+
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  margin: 0;
+}
+
 #board {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: .55rem;
+  grid-template-rows: repeat(3, 1fr);
+  width: min(15em, 100%);
+  aspect-ratio: 1;
   margin: auto;
-  max-width: clamp(15rem, 46vh, 23rem);
 }
+
+#board button {
+  min-width: 0;
+  background: transparent;
+  border: 1px solid white;
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+}
+
+#board button:nth-child(-n+3) { border-top: 0; }
+#board button:nth-child(n+7) { border-bottom: 0; }
+#board button:nth-child(3n+1) { border-left: 0; }
+#board button:nth-child(3n) { border-right: 0; }
+
+#board img {
+  display: block;
+  width: 100%;
+  padding: min(1em, 20%);
+  filter: invert(100%);
+}
+
+.counter {
+  font-size: 1.17em;
+  font-weight: bold;
+  margin: 1em 0;
+}
+
 button {
-  background: #222645;
-  border: 1px solid #8384ad;
-  border-radius: .8rem;
-  font: inherit;
-  font-weight: 650;
-  color: inherit;
+  display: block;
+  margin: 1em auto 0;
+  padding: 1em;
+  background-color: black;
+  color: white;
   cursor: pointer;
 }
-#board button {
-  position: relative;
-  aspect-ratio: 1;
-  min-width: 0;
-  padding: 0;
-  font-size: clamp(1.9rem, 8vw, 3.25rem);
+
+button:hover, #board button:not([aria-disabled]):hover {
+  background-color: magenta;
+  color: black;
 }
-#board [data-mark="X"]::after, #board [data-mark="O"]::after {
-  content: "";
-  position: absolute;
-  right: 7%;
-  bottom: 7%;
-  width: 20%;
-  height: 20%;
-  background: center / contain no-repeat url(empire.svg);
-  filter: brightness(0) invert(1);
+
+button:focus-visible {
+  outline: 3px solid yellow;
+  outline-offset: 2px;
 }
-#board [data-mark="O"]::after { background-image: url(rebel.svg) }
-button:hover:not([aria-disabled]) { background-color: #383968 }
-button:focus-visible { outline: 3px solid #ffe486; outline-offset: 2px }
-button[aria-disabled] { cursor: default }
-.win { background: #333356; box-shadow: inset 0 0 0 3px #ffe486 }
-dl { gap: 2rem; margin-block: 1.25rem }
-dt, footer { font-size: .9rem; color: #cbcbe6 }
-dd { margin: 0; font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums }
-.actions button { flex: 1 1 11rem; padding: .8rem }
-#restart { color: #101021; background: #ffe486; border-color: #ffe486 }
-#restart:hover { background: #fff3c8 }
-footer { padding: 1.6rem 0 1rem }
+
+#board button:focus-visible { outline-offset: -5px; }
+#board button[aria-disabled] { cursor: default; }
+
+footer {
+  font-size: x-small;
+  font-weight: bold;
+  position: fixed;
+  bottom: 4.5em;
+  right: -4em;
+  transform: rotate(-90deg);
+}
+
+footer p { margin: 1.33em 0; }
+footer span { color: red; }
+
+@media (max-width: 19em), (max-height: 43em) and (max-width: 25em) {
+  footer { position: static; transform: none; }
+}

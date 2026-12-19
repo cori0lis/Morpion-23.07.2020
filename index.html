@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Morpion galactique</title>
   <link rel="stylesheet" href="style.css">
@@ -11,20 +10,21 @@
 </head>
 <body>
   <main>
-    <h1>Morpion <span>galactique</span></h1>
-    <p class="teams"><span>Empire · X</span><span>Rébellion · O</span></p>
+    <h1>Morpion galactique</h1>
     <noscript>Activez JavaScript pour jouer à deux.</noscript>
+    <p id="turn" aria-hidden="true">
+      <span id="prompt">C'est au tour de :</span> <img id="player" src="empire.svg" alt="X">
+    </p>
     <p id="status" role="status" aria-atomic="true">À X de jouer.</p>
     <div id="board" role="group" aria-label="Grille de morpion, trois lignes et trois colonnes"></div>
-    <dl>
-      <div><dt>Coups</dt><dd id="moves">0</dd></div>
-      <div><dt>Manches terminées</dt><dd id="rounds">0</dd></div>
-    </dl>
-    <div class="actions">
-      <button id="restart" type="button">Nouvelle manche</button>
-      <button id="reset" type="button">Effacer les scores</button>
-    </div>
+    <p id="alert" aria-hidden="true"></p>
+    <p class="counter">Compteur de coups joués : <span id="moves">0</span></p>
+    <p class="counter">Compteur de parties jouées : <span id="rounds">0</span></p>
+    <button id="restart" type="button" aria-label="Recommencer une manche en gardant le score"
+            title="Nouvelle manche, garder le score">Recommencer</button>
+    <button id="reset" type="button" aria-label="Reset, effacer les scores"
+            title="Effacer les scores">Reset</button>
   </main>
-  <footer>© Matthias Klos 2020</footer>
+  <footer><p>© Matthias Klos 2020 <span aria-hidden="true">❤</span></p></footer>
 </body>
 </html>

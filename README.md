@@ -29,8 +29,8 @@ Use Tab or Shift+Tab to reach a cell. Press Enter or Space to play. Each button 
 
 | Control | Effect |
 | --- | --- |
-| **Nouvelle manche** | Clears the board and move count. Keeps completed rounds. |
-| **Effacer les scores** | Clears the board and both counters. |
+| **Recommencer** | Clears the board and move count. Keeps completed rounds. |
+| **Reset** | Clears the board and both counters. |
 
 X starts each round. Only a win or draw increases the round count.
 Restart twice before playing. Verify that both counters stay at zero.
@@ -40,5 +40,5 @@ After a win, try another cell. The result and both counters must stay the same.
 
 - [index.html](index.html) defines the board, live status and counters.
 - [script.js](script.js) handles turns and checks all eight winning lines after each move.
-- [style.css](style.css) draws the grid and highlights cells on focus and on a winning line.
+- [style.css](style.css) draws the grid and highlights keyboard focus. [stars.svg](stars.svg) provides the offline background.
 - [empire.svg](empire.svg) and [rebel.svg](rebel.svg) supply the player symbols.

@@ -2,6 +2,10 @@
 
 const board = document.querySelector("#board");
 const message = document.querySelector("#status");
+const promptLabel = document.querySelector("#prompt");
+const symbol = document.querySelector("#player");
+const notice = document.querySelector("#alert");
+const icons = { X: "empire.svg", O: "rebel.svg" };
 const moves = document.querySelector("#moves");
 const rounds = document.querySelector("#rounds");
 const lines = [
@@ -17,14 +21,29 @@ let completed = 0;
 function describe(cell, index) {
   const position = "Ligne " + (Math.floor(index / 3) + 1) + ", colonne " + (index % 3 + 1);
   cell.setAttribute("aria-label", position + ", " + (marks[index] || "vide"));
-  cell.textContent = marks[index];
-  cell.dataset.mark = marks[index];
+  cell.replaceChildren();
+  if (marks[index]) {
+    const icon = new Image();
+    icon.src = icons[marks[index]];
+    icon.alt = marks[index];
+    cell.append(icon);
+  }
+}
+
+function showTurn(player, announcement = "") {
+  promptLabel.textContent = "C'est au tour de :";
+  symbol.hidden = false;
+  symbol.src = icons[player];
+  symbol.alt = player;
+  notice.textContent = "";
+  message.textContent = announcement + "À " + player + " de jouer.";
 }
 
 function play(index) {
   if (finished) return;
   const player = turn % 2 === 0 ? "X" : "O";
   if (marks[index]) {
+    notice.textContent = "La case est déjà occupée !";
     message.textContent = "Case occupée. À " + player + " de jouer.";
     return;
   }
@@ -34,7 +53,7 @@ function play(index) {
   moves.textContent = String(++turn);
   const win = lines.find(line => line.every(i => marks[i] === player));
   if (!win && turn < 9) {
-    message.textContent = "À " + (player === "X" ? "O" : "X") + " de jouer.";
+    showTurn(player === "X" ? "O" : "X");
     return;
   }
 
@@ -42,9 +61,13 @@ function play(index) {
   rounds.textContent = String(++completed);
   for (const cell of cells) cell.setAttribute("aria-disabled", "true");
   if (win) {
-    for (const i of win) cells[i].classList.add("win");
+    promptLabel.textContent = "Victoire de";
+    notice.textContent = player === "X" ? "L’Empire contre-attaque !" : "La Rébellion a gagné !";
     message.textContent = "Victoire de " + player + " en " + turn + " coups !";
   } else {
+    promptLabel.textContent = "Match nul !";
+    symbol.hidden = true;
+    notice.textContent = "";
     message.textContent = "Match nul !";
   }
 }
@@ -67,10 +90,9 @@ function restart(clearScore) {
   marks.fill("");
   cells.forEach((cell, index) => {
     cell.removeAttribute("aria-disabled");
-    cell.classList.remove("win");
     describe(cell, index);
   });
-  message.textContent = clearScore ? "Scores effacés. À X de jouer." : "Nouvelle manche. À X de jouer.";
+  showTurn("X", clearScore ? "Scores effacés. " : "Nouvelle manche. ");
   cells[0].focus();
 }
 
