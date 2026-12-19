@@ -9,7 +9,6 @@ const icons = { X: "empire.svg", O: "rebel.svg" };
 const moves = document.querySelector("#moves");
 const rounds = document.querySelector("#rounds");
 const marks = Array(9).fill("");
-let turn = 0;
 let finished = false;
 let completed = 0;
 
@@ -39,7 +38,8 @@ function showTurn(player, announcement = "") {
 
 function play(index) {
   if (finished) return;
-  const player = turn % 2 === 0 ? "X" : "O";
+  const played = marks.filter(Boolean).length;
+  const player = played % 2 === 0 ? "X" : "O";
   if (marks[index]) {
     notice.textContent = "La case est déjà occupée !";
     message.textContent = "Case occupée. À " + player + " de jouer.";
@@ -48,7 +48,8 @@ function play(index) {
 
   marks[index] = player;
   describe(cells[index], index);
-  moves.textContent = String(++turn);
+  const turn = played + 1;
+  moves.textContent = String(turn);
   const move = player + ", " + position(index) + ". ";
   const win = winningLine(marks);
   if (!win && turn < 9) {
@@ -58,9 +59,10 @@ function play(index) {
 
   finished = true;
   rounds.textContent = String(++completed);
+  // Keep one tab stop for reviewing the final board with the arrow keys.
   for (const cell of cells) {
     cell.setAttribute("aria-disabled", "true");
-    cell.tabIndex = -1;
+    if (cell !== cells[0]) cell.tabIndex = -1;
   }
   if (win) {
     promptLabel.textContent = "Victoire de";
@@ -88,7 +90,7 @@ const cells = marks.map((_, index) => {
 });
 
 board.addEventListener("keydown", event => {
-  if (finished || event.altKey || event.metaKey || event.shiftKey) return;
+  if (event.altKey || event.metaKey || event.shiftKey) return;
   if (event.ctrlKey && event.key !== "Home" && event.key !== "End") return;
   if (event.repeat && event.key === "Enter") {
     event.preventDefault();
@@ -111,7 +113,6 @@ board.addEventListener("keydown", event => {
 
 function restart(clearScore) {
   finished = false;
-  turn = 0;
   if (clearScore) completed = 0;
   moves.textContent = "0";
   rounds.textContent = String(completed);

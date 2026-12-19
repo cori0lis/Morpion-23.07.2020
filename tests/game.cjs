@@ -66,10 +66,15 @@ test('offline play, keyboard navigation and star controls', async t => {
   await press('Enter');
   assert.match(await status(), /Victoire de X/);
   assert.match(await status(), /5 coups, ligne 1/);
+  await navigate('ArrowDown', 5);
+  await press('Space');
   await play([8]);
   await score(5, 1);
   await press('Tab');
   assert.ok(await page.locator('#restart').evaluate(c => c === document.activeElement));
+  await navigate('Shift+Tab', 0);
+  assert.match(await status(), /Victoire de X/);
+  await press('Tab');
   await press('Enter');
   await score(0, 1);
   await play([0, 1, 2, 4, 3, 5, 7, 6, 8]);
