@@ -16,7 +16,9 @@
       <span id="prompt">C'est au tour de :</span> <img id="player" src="empire.svg" alt="X">
     </p>
     <p id="status" role="status" aria-atomic="true">À X de jouer.</p>
-    <div id="board" role="group" aria-label="Grille de morpion, trois lignes et trois colonnes"></div>
+    <p id="controls" hidden>Utilisez les flèches pour changer de case. Appuyez sur Entrée ou Espace pour jouer.</p>
+    <div id="board" role="group" aria-label="Grille de morpion, trois lignes et trois colonnes"
+         aria-describedby="controls"></div>
     <p id="alert" aria-hidden="true"></p>
     <p class="counter">Compteur de coups joués : <span id="moves">0</span></p>
     <p class="counter">Compteur de parties jouées : <span id="rounds">0</span></p>
@@ -25,6 +27,7 @@
     <button id="reset" type="button" aria-label="Reset, effacer les scores"
             title="Effacer les scores">Reset</button>
   </main>
-  <footer><p>© Matthias Klos 2020 <span aria-hidden="true">❤</span></p></footer>
+  <footer><p>© Matthias Klos 2020 <button id="stars" type="button" aria-label="Animer les étoiles"
+          aria-pressed="false" disabled>❤</button></p></footer>
 </body>
 </html>

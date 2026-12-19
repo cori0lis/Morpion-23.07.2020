@@ -59,7 +59,10 @@ function play(index) {
 
   finished = true;
   rounds.textContent = String(++completed);
-  for (const cell of cells) cell.setAttribute("aria-disabled", "true");
+  for (const cell of cells) {
+    cell.setAttribute("aria-disabled", "true");
+    cell.tabIndex = -1;
+  }
   if (win) {
     promptLabel.textContent = "Victoire de";
     notice.textContent = player === "X" ? "L’Empire contre-attaque !" : "La Rébellion a gagné !";
@@ -81,6 +84,21 @@ const cells = marks.map((_, index) => {
   return cell;
 });
 
+board.addEventListener("keydown", event => {
+  if (finished || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const index = cells.indexOf(event.target);
+  if (index < 0) return;
+  const column = index % 3;
+  switch (event.key) {
+    case "ArrowUp": cells[index - 3]?.focus(); break;
+    case "ArrowDown": cells[index + 3]?.focus(); break;
+    case "ArrowLeft": if (column > 0) cells[index - 1].focus(); break;
+    case "ArrowRight": if (column < 2) cells[index + 1].focus(); break;
+    default: return;
+  }
+  event.preventDefault();
+});
+
 function restart(clearScore) {
   finished = false;
   turn = 0;
@@ -90,6 +108,7 @@ function restart(clearScore) {
   marks.fill("");
   cells.forEach((cell, index) => {
     cell.removeAttribute("aria-disabled");
+    cell.removeAttribute("tabindex");
     describe(cell, index);
   });
   showTurn("X", clearScore ? "Scores effacés. " : "Nouvelle manche. ");
@@ -98,3 +117,26 @@ function restart(clearScore) {
 
 document.querySelector("#restart").addEventListener("click", () => restart(false));
 document.querySelector("#reset").addEventListener("click", () => restart(true));
+
+const stars = document.querySelector("#stars");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let animateStars = !reducedMotion.matches;
+
+function updateStars() {
+  if (animateStars) document.body.classList.add("star-layers");
+  document.body.classList.toggle("stars-moving", animateStars && !document.hidden);
+  stars.setAttribute("aria-pressed", String(animateStars));
+  stars.title = animateStars ? "Mettre les étoiles en pause" : "Animer les étoiles";
+}
+
+stars.disabled = false;
+stars.addEventListener("click", () => {
+  animateStars = !animateStars;
+  updateStars();
+});
+reducedMotion.addEventListener("change", () => {
+  animateStars = !reducedMotion.matches;
+  updateStars();
+});
+document.addEventListener("visibilitychange", updateStars);
+updateStars();

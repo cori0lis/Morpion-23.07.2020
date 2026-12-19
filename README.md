@@ -7,7 +7,10 @@ The first player to complete a row, column or diagonal wins.
 
 Open [index.html](index.html) directly for offline play. The game uses local scripts, styles and symbols.
 
-Run this command from the project directory with Python 3.
+The stars drift at two speeds. Click the **red heart** next to the copyright to pause or resume them.
+They start paused if your device requests reduced motion. Switching to another tab also pauses the animation.
+
+To serve the game locally, run this command from the project directory with Python 3.
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
@@ -23,7 +26,10 @@ Open [the game](http://127.0.0.1:8000/). Press **Ctrl+C** in the terminal to sto
 4. Click the center cell, then the top-right cell. X wins the top row on move five.
 
 The game declares a draw when all nine cells are full and neither player has a line.
-Use Tab or Shift+Tab to reach a cell. Press Enter or Space to play. Each button identifies its row, column and mark. The status announces the next player or the result in French.
+Use **Tab** to reach the board. Move with the **arrow keys** or with **Tab** and **Shift+Tab**.
+Press **Enter** or **Space** to play. Each button identifies its row, column and mark.
+The status announces the next player or the result in French.
+After a win or draw, press **Tab** to reach **Recommencer**.
 
 ## Start another round
 
@@ -36,9 +42,21 @@ X starts each round. Only a win or draw increases the round count.
 Restart twice before playing. Verify that both counters stay at zero.
 After a win, try another cell. The result and both counters must stay the same.
 
+## Run the browser tests
+
+The [tests](tests/game.cjs) use Node.js and Playwright. They check offline play, keyboard controls, scoring, all winning lines and star motion.
+Run these commands from the project directory. The first run downloads Playwright and Chromium.
+
+```sh
+deps=$(mktemp -d)
+npm install --prefix "$deps" playwright@1.66.1
+"$deps/node_modules/.bin/playwright" install chromium --only-shell
+NODE_PATH="$deps/node_modules" node --test tests/game.cjs
+```
+
 ## Files
 
 - [index.html](index.html) defines the board, live status and counters.
 - [script.js](script.js) handles turns and checks all eight winning lines after each move.
-- [style.css](style.css) draws the grid and highlights keyboard focus. [stars.svg](stars.svg) provides the offline background.
+- [style.css](style.css) draws the grid and highlights keyboard focus. It animates [distant stars](stars.svg) and [nearby stars](stars-near.svg).
 - [empire.svg](empire.svg) and [rebel.svg](rebel.svg) supply the player symbols.

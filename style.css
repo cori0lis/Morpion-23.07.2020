@@ -4,10 +4,39 @@
 }
 
 body {
-  background: black url("stars.svg") repeat;
+  --far: url("stars.svg");
+  --near: url("stars-near.svg");
+  background: var(--near), black var(--far);
   color: white;
   text-align: center;
   overflow-wrap: anywhere;
+}
+
+/* Keep the static background until the first time motion starts. */
+.star-layers { background-image: none; }
+
+/* Move each layer by one tile so its last frame matches its first. */
+.star-layers::before, .star-layers::after {
+  content: "";
+  position: fixed;
+  inset: 0 0 -321px;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--far);
+  animation: drift 48s linear infinite paused;
+}
+
+.star-layers::after {
+  background-image: var(--near);
+  animation-duration: 22s;
+}
+
+.stars-moving::before, .stars-moving::after {
+  animation-play-state: running;
+}
+
+@keyframes drift {
+  to { transform: translateY(-321px); }
 }
 
 h1 {
@@ -114,7 +143,24 @@ footer {
 }
 
 footer p { margin: 1.33em 0; }
-footer span { color: red; }
+
+#stars {
+  display: inline;
+  position: relative;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: red;
+  font: inherit;
+}
+
+/* Extend the hit area without changing the size of the heart. */
+#stars::before {
+  content: "";
+  position: absolute;
+  inset: -10px 0 -10px -18px;
+}
 
 @media (max-width: 19em), (max-height: 43em) and (max-width: 25em) {
   footer { position: static; transform: none; }
