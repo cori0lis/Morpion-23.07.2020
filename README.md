@@ -28,7 +28,9 @@ Open [the game](http://127.0.0.1:8000/). Press **Ctrl+C** in the terminal to sto
 The game declares a draw when all nine cells are full and neither player has a line.
 Use **Tab** to reach the board. Move with the **arrow keys** or with **Tab** and **Shift+Tab**.
 Press **Enter** or **Space** to play. Each button identifies its row, column and mark.
-The status announces the next player or the result in French.
+Use **Home** or **End** to jump to the first or last cell in a row.
+Hold **Ctrl** with either key to reach the first or last cell of the board.
+The status announces the last move, next player or winning line in French.
 After a win or draw, press **Tab** to reach **Recommencer**.
 
 ## Start another round
@@ -51,12 +53,13 @@ Run these commands from the project directory. The first run downloads Playwrigh
 deps=$(mktemp -d)
 npm install --prefix "$deps" playwright@1.66.1
 "$deps/node_modules/.bin/playwright" install chromium --only-shell
-NODE_PATH="$deps/node_modules" node --test tests/game.cjs
+NODE_PATH="$deps/node_modules" node --test tests/*.cjs
 ```
 
 ## Files
 
 - [index.html](index.html) defines the board, live status and counters.
-- [script.js](script.js) handles turns and checks all eight winning lines after each move.
+- [script.js](script.js) handles turns and controls.
+- [rules.js](rules.js) checks all eight lines. Run `node --test tests/rules.cjs` to enumerate all 255,168 complete games without a browser.
 - [style.css](style.css) draws the grid and highlights keyboard focus. It animates [distant stars](stars.svg) and [nearby stars](stars-near.svg).
 - [empire.svg](empire.svg) and [rebel.svg](rebel.svg) supply the player symbols.

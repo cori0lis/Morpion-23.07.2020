@@ -38,9 +38,14 @@ test('offline play, keyboard navigation and star controls', async t => {
   await navigate('Tab', 0);
   await navigate('Tab', 1);
   await navigate('Shift+Tab', 0);
+  await navigate('Control+End', 8);
+  await navigate('Home', 6);
+  await navigate('End', 8);
+  await navigate('Control+Home', 0);
   await navigate('ArrowLeft', 0);
   await navigate('ArrowUp', 0);
   await press('Enter');
+  assert.match(await status(), /X, Ligne 1, colonne 1.*À O/);
   await press('Space'); // Occupied. O still plays next.
   await score(1, 0);
   assert.equal(await page.locator('#player').getAttribute('alt'), 'O');
@@ -60,6 +65,7 @@ test('offline play, keyboard navigation and star controls', async t => {
   await navigate('ArrowUp', 2);
   await press('Enter');
   assert.match(await status(), /Victoire de X/);
+  assert.match(await status(), /5 coups, ligne 1/);
   await play([8]);
   await score(5, 1);
   await press('Tab');

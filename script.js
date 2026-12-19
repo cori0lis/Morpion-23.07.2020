@@ -8,19 +8,17 @@ const notice = document.querySelector("#alert");
 const icons = { X: "empire.svg", O: "rebel.svg" };
 const moves = document.querySelector("#moves");
 const rounds = document.querySelector("#rounds");
-const lines = [
-  [0, 1, 2], [3, 4, 5], [6, 7, 8],
-  [0, 3, 6], [1, 4, 7], [2, 5, 8],
-  [0, 4, 8], [2, 4, 6]
-];
 const marks = Array(9).fill("");
 let turn = 0;
 let finished = false;
 let completed = 0;
 
+function position(index) {
+  return "Ligne " + (Math.floor(index / 3) + 1) + ", colonne " + (index % 3 + 1);
+}
+
 function describe(cell, index) {
-  const position = "Ligne " + (Math.floor(index / 3) + 1) + ", colonne " + (index % 3 + 1);
-  cell.setAttribute("aria-label", position + ", " + (marks[index] || "vide"));
+  cell.setAttribute("aria-label", position(index) + ", " + (marks[index] || "vide"));
   cell.replaceChildren();
   if (marks[index]) {
     const icon = new Image();
@@ -51,9 +49,10 @@ function play(index) {
   marks[index] = player;
   describe(cells[index], index);
   moves.textContent = String(++turn);
-  const win = lines.find(line => line.every(i => marks[i] === player));
+  const move = player + ", " + position(index) + ". ";
+  const win = winningLine(marks);
   if (!win && turn < 9) {
-    showTurn(player === "X" ? "O" : "X");
+    showTurn(player === "X" ? "O" : "X", move);
     return;
   }
 
@@ -66,12 +65,16 @@ function play(index) {
   if (win) {
     promptLabel.textContent = "Victoire de";
     notice.textContent = player === "X" ? "L’Empire contre-attaque !" : "La Rébellion a gagné !";
-    message.textContent = "Victoire de " + player + " en " + turn + " coups !";
+    const [a, b] = win;
+    const direction = b - a === 1 ? "ligne " + (a / 3 + 1)
+      : b - a === 3 ? "colonne " + (a + 1)
+      : a === 0 ? "diagonale descendante" : "diagonale montante";
+    message.textContent = move + "Victoire de " + player + " en " + turn + " coups, " + direction + ".";
   } else {
     promptLabel.textContent = "Match nul !";
     symbol.hidden = true;
     notice.textContent = "";
-    message.textContent = "Match nul !";
+    message.textContent = move + "Match nul !";
   }
 }
 
@@ -85,11 +88,18 @@ const cells = marks.map((_, index) => {
 });
 
 board.addEventListener("keydown", event => {
-  if (finished || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (finished || event.altKey || event.metaKey || event.shiftKey) return;
+  if (event.ctrlKey && event.key !== "Home" && event.key !== "End") return;
+  if (event.repeat && event.key === "Enter") {
+    event.preventDefault();
+    return;
+  }
   const index = cells.indexOf(event.target);
   if (index < 0) return;
   const column = index % 3;
   switch (event.key) {
+    case "Home": cells[event.ctrlKey ? 0 : index - column].focus(); break;
+    case "End": cells[event.ctrlKey ? 8 : index - column + 2].focus(); break;
     case "ArrowUp": cells[index - 3]?.focus(); break;
     case "ArrowDown": cells[index + 3]?.focus(); break;
     case "ArrowLeft": if (column > 0) cells[index - 1].focus(); break;

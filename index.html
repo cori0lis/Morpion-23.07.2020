@@ -4,8 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Un morpion pour deux joueurs sur le même écran. Alignez trois symboles au clavier ou au toucher et jouez même hors ligne.">
+  <link rel="preload" href="rebel.svg" as="image">
   <title>Morpion galactique</title>
   <link rel="stylesheet" href="style.css">
+  <script defer src="rules.js"></script>
   <script defer src="script.js"></script>
 </head>
 <body>
@@ -16,7 +19,7 @@
       <span id="prompt">C'est au tour de :</span> <img id="player" src="empire.svg" alt="X">
     </p>
     <p id="status" role="status" aria-atomic="true">À X de jouer.</p>
-    <p id="controls" hidden>Utilisez les flèches pour changer de case. Appuyez sur Entrée ou Espace pour jouer.</p>
+    <p id="controls" hidden>Utilisez les flèches pour changer de case. Début et Fin parcourent la ligne. Avec Ctrl, ces touches parcourent la grille. Appuyez sur Entrée ou Espace pour jouer.</p>
     <div id="board" role="group" aria-label="Grille de morpion, trois lignes et trois colonnes"
          aria-describedby="controls"></div>
     <p id="alert" aria-hidden="true"></p>
