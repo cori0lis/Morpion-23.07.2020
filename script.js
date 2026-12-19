@@ -112,16 +112,20 @@ board.addEventListener("keydown", event => {
 });
 
 function restart(clearScore) {
-  finished = false;
   if (clearScore) completed = 0;
   moves.textContent = "0";
   rounds.textContent = String(completed);
-  marks.fill("");
   cells.forEach((cell, index) => {
-    cell.removeAttribute("aria-disabled");
-    cell.removeAttribute("tabindex");
-    describe(cell, index);
+    if (finished) {
+      cell.removeAttribute("aria-disabled");
+      cell.removeAttribute("tabindex");
+    }
+    if (marks[index]) {
+      marks[index] = "";
+      describe(cell, index);
+    }
   });
+  finished = false;
   showTurn("X", clearScore ? "Scores effacés. " : "Nouvelle manche. ");
   cells[0].focus();
 }

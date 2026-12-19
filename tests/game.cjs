@@ -83,6 +83,13 @@ test('offline play, keyboard navigation and star controls', async t => {
   await page.locator('#reset').press('Space');
   await score(0, 0);
 
+  await play([4, 8]);
+  await page.locator('#restart').press('Enter');
+  await score(0, 0);
+  assert.equal(await page.locator('#board img').count(), 0);
+  assert.equal(await page.getByRole('button', { name: /vide$/ }).count(), 9);
+  await navigate('Tab', 1);
+
   const lines = [
     [0, 1, 2], [3, 4, 5], [6, 7, 8],
     [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]
