@@ -1,113 +1,67 @@
-* {
-    box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
-    color: white;
-}
-
-main {
-    height: 100vh;
-    width: 100vw;
-}
-
+* { box-sizing: border-box }
 body {
-    background-color: grey;
-    background: black url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/1231630/stars.png) repeat;
+  margin: 0;
+  color: #f2f1ff;
+  background-color: #090c20;
+  background-image:
+    radial-gradient(ellipse at 50% 35%, #231d50 0%, transparent 65%),
+    radial-gradient(1px 1px at 28px 45px, #bac2ff 80%, transparent),
+    radial-gradient(1px 1px at 13px 10px, #8180af 80%, transparent);
+  background-size: auto, 93px 132px, 71px 97px;
+  min-height: 100vh;
+  font: 1rem/1.5 system-ui, sans-serif;
+  text-align: center;
 }
-
-h1 {
-    color: yellow;
-    margin-bottom: 1em;
+main { width: min(100% - 2rem, 26rem); margin: 0 auto; padding-top: clamp(1.2rem, 5vh, 4rem) }
+h1 { font-size: clamp(1.6rem, 6vw, 2.45rem); line-height: 1.15; margin: 0; letter-spacing: -.04em }
+h1 span { color: #ffe486 }
+.teams, .actions, dl { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem 1.35rem }
+.teams { margin: .7rem 0; font-weight: 650 }
+.teams span:first-child, [data-mark="X"] { color: #9adfff }
+.teams span:last-child, [data-mark="O"] { color: #ffb1d5 }
+#status { font-size: 1.15rem; margin: 1.4rem 0 1rem; font-weight: 650 }
+#board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .55rem;
+  margin: auto;
+  max-width: clamp(15rem, 46vh, 23rem);
 }
-
-h1, h2, h3 {
-    text-align: center;
-}
-
-.alert {
-    color: yellow;
-}
-
-section {
-    margin: auto;
-    width: 15em;
-    height: 15em;
-    align-items: center;
-    display: flex;
-    flex-wrap: wrap;
-}
-
-#ENDGAME {
-    width: 100vw;
-    height: 30em;
-    background-color: transparent;
-    display: none;
-    z-index: 1;
-    position: absolute;
-    top: 0;
-    left: 0;
-}
-
-section div {
-    border: solid 1px white;
-    width: 5em;
-    height: 5em;
-}
-
-#top-left, #top-middle, #top-right {
-    border-top: 0;
-}
-
-#bottom-left, #bottom-middle, #bottom-right {
-    border-bottom: 0;
-}
-
-#top-left, #middle-left, #bottom-left {
-    border-left: 0;
-}
-
-#top-right, #middle-right, #bottom-right {
-    border-right: 0;
-}
-
-div img {
-    filter: invert(100%);
-    width: 100%;
-    padding: 1em;
-}
-
-#queljoueur img {
-    width: 3em;
-    border-radius: 10%;
-    border: dashed 2px magenta;
-    filter: invert(100%);
-}
-
-div:hover {
-    background-color: magenta;
-}
-
 button {
-    display: block;
-    margin: auto;
-    padding: 1em;
-    margin-top: 1em;
-    background-color: black;
-    color: white;
+  background: #222645;
+  border: 1px solid #8384ad;
+  border-radius: .8rem;
+  font: inherit;
+  font-weight: 650;
+  color: inherit;
+  cursor: pointer;
 }
-
-button:hover {
-    background-color: magenta;
-    color: black;
+#board button {
+  position: relative;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  font-size: clamp(1.9rem, 8vw, 3.25rem);
 }
-
-footer {
-    font-size: x-small;
-    position: fixed;
-    bottom: 4.5em;
-    right: -4em;
-    transform: rotate(-90deg);
+#board [data-mark="X"]::after, #board [data-mark="O"]::after {
+  content: "";
+  position: absolute;
+  right: 7%;
+  bottom: 7%;
+  width: 20%;
+  height: 20%;
+  background: center / contain no-repeat url(empire.svg);
+  filter: brightness(0) invert(1);
 }
-
-footer span {
-    color: red;
-}
+#board [data-mark="O"]::after { background-image: url(rebel.svg) }
+button:hover:not([aria-disabled]) { background-color: #383968 }
+button:focus-visible { outline: 3px solid #ffe486; outline-offset: 2px }
+button[aria-disabled] { cursor: default }
+.win { background: #333356; box-shadow: inset 0 0 0 3px #ffe486 }
+dl { gap: 2rem; margin-block: 1.25rem }
+dt, footer { font-size: .9rem; color: #cbcbe6 }
+dd { margin: 0; font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums }
+.actions button { flex: 1 1 11rem; padding: .8rem }
+#restart { color: #101021; background: #ffe486; border-color: #ffe486 }
+#restart:hover { background: #fff3c8 }
+footer { padding: 1.6rem 0 1rem }

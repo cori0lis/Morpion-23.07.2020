@@ -5,8 +5,7 @@ The first player to complete a row, column or diagonal wins.
 
 ## Start a game
 
-The game loads jQuery 3.5.1 from an external server. It needs a network connection for that script.
-The star background also comes from an external server.
+Open [index.html](index.html) directly for offline play. The game uses local scripts, styles and symbols.
 
 Run this command from the project directory with Python 3.
 
@@ -24,20 +23,22 @@ Open [the game](http://127.0.0.1:8000/). Press **Ctrl+C** in the terminal to sto
 4. Click the center cell, then the top-right cell. X wins the top row on move five.
 
 The game declares a draw when all nine cells are full and neither player has a line.
-The board currently requires a pointer.
+Use Tab or Shift+Tab to reach a cell. Press Enter or Space to play. Each button identifies its row, column and mark. The status announces the next player or the result in French.
 
 ## Start another round
 
 | Control | Effect |
 | --- | --- |
-| **Recommencer** | Clears the board and move count. Increases the game count even if the round was incomplete. |
-| **Reset** | Clears the board and both counters. |
+| **Nouvelle manche** | Clears the board and move count. Keeps completed rounds. |
+| **Effacer les scores** | Clears the board and both counters. |
 
-Both buttons keep the next player. Reload the page to start with X and zero counters.
+X starts each round. Only a win or draw increases the round count.
+Restart twice before playing. Verify that both counters stay at zero.
+After a win, try another cell. The result and both counters must stay the same.
 
 ## Files
 
-- [index.html](index.html) defines the nine cells, status messages and counters.
-- [script.js](script.js) handles turns and checks all eight winning lines from move five onward.
-- [style.css](style.css) draws the grid and highlights cells under the pointer.
+- [index.html](index.html) defines the board, live status and counters.
+- [script.js](script.js) handles turns and checks all eight winning lines after each move.
+- [style.css](style.css) draws the grid and highlights cells on focus and on a winning line.
 - [empire.svg](empire.svg) and [rebel.svg](rebel.svg) supply the player symbols.

@@ -1,43 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" type="text/css" href="style.css">
-    <title>Morpion</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Morpion galactique</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
 </head>
-
 <body>
-    <h1>Morpion galactique</h1>
-    <h2>C'est au tour de : <span id="queljoueur"><img src="empire.svg" alt="X"></span></h2>
-    <section>
-        <div id="top-left"></div>
-        <div id="top-middle"></div>
-        <div id="top-right"></div>
-        <div id="middle-left"></div>
-        <div id="middle-middle"></div>
-        <div id="middle-right"></div>
-        <div id="bottom-left"></div>
-        <div id="bottom-middle"></div>
-        <div id="bottom-right"></div>
-    </section>
-    <article id="ENDGAME"></article>
-    <h2 class="alert" id="draw"></h2>
-    <h2 class="alert" id="empireWin"></h2>
-    <h2 class="alert" id="rebelWin"></h2>
-    <h2 class="alert" id="error"></h2>
-    <h3>Compteur de coups jouées : <span id="counterturns">0</span></h3>
-    <h3>Compteur de parties jouées : <span id="countergame">0</span></h3>
-    <button id="restart">Recommencer</button>
-    <button id="reset">Reset</button>
-    <footer>
-        <h4>&copy; Matthias Klos 2020 <span>&#10084;</span></h4>
-    </footer>
+  <main>
+    <h1>Morpion <span>galactique</span></h1>
+    <p class="teams"><span>Empire · X</span><span>Rébellion · O</span></p>
+    <noscript>Activez JavaScript pour jouer à deux.</noscript>
+    <p id="status" role="status" aria-atomic="true">À X de jouer.</p>
+    <div id="board" role="group" aria-label="Grille de morpion, trois lignes et trois colonnes"></div>
+    <dl>
+      <div><dt>Coups</dt><dd id="moves">0</dd></div>
+      <div><dt>Manches terminées</dt><dd id="rounds">0</dd></div>
+    </dl>
+    <div class="actions">
+      <button id="restart" type="button">Nouvelle manche</button>
+      <button id="reset" type="button">Effacer les scores</button>
+    </div>
+  </main>
+  <footer>© Matthias Klos 2020</footer>
 </body>
-<script src="https://code.jquery.com/jquery-3.5.1.js" integrity="sha256-QWo7LDvxbWT2tbbQ97B53yJnYU3WhH/C8ycbRAkjPDc="
-    crossorigin="anonymous"></script>
-<script src="script.js"></script>
-
-
 </html>
