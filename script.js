@@ -136,6 +136,7 @@ document.querySelector("#reset").addEventListener("click", () => restart(true));
 const stars = document.querySelector("#stars");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let animateStars = !reducedMotion.matches;
+let pausedByPlayer = false;
 
 function updateStars() {
   if (animateStars) document.body.classList.add("star-layers");
@@ -147,10 +148,11 @@ function updateStars() {
 stars.disabled = false;
 stars.addEventListener("click", () => {
   animateStars = !animateStars;
+  pausedByPlayer = !animateStars;
   updateStars();
 });
 reducedMotion.addEventListener("change", () => {
-  animateStars = !reducedMotion.matches;
+  animateStars = !pausedByPlayer && !reducedMotion.matches;
   updateStars();
 });
 document.addEventListener("visibilitychange", updateStars);

@@ -9,6 +9,7 @@ Open [index.html](index.html) directly for offline play. The game uses local scr
 
 The stars drift at two speeds. Click the **red heart** next to the copyright to pause or resume them.
 They start paused if your device requests reduced motion. Switching to another tab also pauses the animation.
+A pause you choose with the heart stays in effect through changes to system motion settings.
 
 To serve the game locally, run this command from the project directory with Python 3.
 
@@ -48,14 +49,20 @@ After a win, try another cell. The result and both counters must stay the same.
 ## Run the browser tests
 
 The [tests](tests/game.cjs) use Node.js and Playwright. They check offline play, keyboard controls, scoring, all winning lines and star motion.
-Run these commands from the project directory. The first run downloads Playwright and Chromium.
+Run these commands from the project directory. The first run downloads Playwright, Chromium and WebKit.
 
 ```sh
 deps=$(mktemp -d)
 npm install --prefix "$deps" playwright@1.66.1
-"$deps/node_modules/.bin/playwright" install chromium --only-shell
-NODE_PATH="$deps/node_modules" node --test tests/*.cjs
+"$deps/node_modules/.bin/playwright" install chromium webkit --only-shell
+NODE_PATH="$deps/node_modules" node --test --test-concurrency=1 tests/*.cjs
 ```
+
+The [appearance test](tests/appearance.cjs) compares nine screenshot hashes on
+the matching macOS platform, Chromium build and system fonts. Other builds skip
+the screenshot comparison. Set `BOARD_DIR` to an existing folder to inspect the images.
+Use `RECORD_BOARD=1` only to record a reviewed reference. Star positions are fixed
+for screenshots only. The game test checks live movement separately.
 
 ## Files
 

@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const { resolve } = require('node:path');
 const { test } = require('node:test');
 const { pathToFileURL } = require('node:url');
-const { chromium } = require('playwright');
+const { chromium, webkit } = require('playwright');
 
 test('offline play, keyboard navigation and star controls', async t => {
   const browser = await chromium.launch();
@@ -122,9 +122,20 @@ test('offline play, keyboard navigation and star controls', async t => {
   assert.ok(await still());
   await page.locator('#restart').press('Enter');
   assert.ok(await still());
+  for (const reducedMotion of ['reduce', 'no-preference']) {
+    await page.emulateMedia({ reducedMotion });
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    assert.equal(await stars.getAttribute('aria-pressed'), 'false');
+    assert.ok(await still());
+  }
   await stars.press('Enter');
   assert.equal(await stars.getAttribute('aria-pressed'), 'true');
   await moving();
+  await page.waitForFunction(() => {
+    const position = pseudo => new DOMMatrix(getComputedStyle(document.body, pseudo).transform).m42;
+    const far = position('::before'), near = position('::after');
+    return far < -0.5 && near < 2 * far;
+  });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.waitForSelector('#stars[aria-pressed="false"]');
   assert.ok(await still());
@@ -133,3 +144,39 @@ test('offline play, keyboard navigation and star controls', async t => {
   assert.ok(await still());
   assert.deepEqual(errors, []);
 });
+
+for (const engine of [chromium, webkit]) {
+  test(engine.name() + ' keeps the turn through rotation and simulated tab changes', async t => {
+    const browser = await engine.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage({ offline: true, reducedMotion: 'no-preference', viewport: { width: 390, height: 844 } });
+    await page.goto(pathToFileURL(resolve(__dirname, '..', 'index.html')).href);
+    const cells = page.locator('#board button');
+    await cells.nth(0).focus();
+    await page.keyboard.down('Enter');
+    await page.keyboard.down('Enter');
+    await page.keyboard.up('Enter');
+    assert.equal(await page.locator('#moves').textContent(), '1');
+    const before = await cells.evaluateAll(items => items.map(b => b.getAttribute('aria-label')));
+    await page.setViewportSize({ width: 844, height: 390 });
+    for (const paused of [false, true]) {
+      if (paused) await page.locator('#stars').press('Enter');
+      for (const hidden of [true, false]) {
+        await page.evaluate(hidden => {
+          Object.defineProperty(document, 'hidden', { value: hidden, configurable: true });
+          document.dispatchEvent(new Event('visibilitychange'));
+        }, hidden);
+        assert.equal(await page.evaluate(() => document.body.classList.contains('stars-moving')), !hidden && !paused);
+        assert.deepEqual(await cells.evaluateAll(items => items.map(b => b.getAttribute('aria-label'))), before);
+        assert.equal(await page.locator('#player').getAttribute('alt'), 'O');
+        assert.equal(await page.locator('#moves').textContent(), '1');
+      }
+    }
+    for (const i of [3, 1, 4, 2]) await cells.nth(i).press('Enter');
+    assert.match(await page.locator('#status').textContent(), /Victoire de X/);
+    await page.locator('#reset').press('Enter');
+    assert.equal(await page.locator('#rounds').textContent(), '0');
+    assert.equal(await page.locator('#moves').textContent(), '0');
+    assert.ok(await cells.first().evaluate(cell => cell === document.activeElement));
+  });
+}
