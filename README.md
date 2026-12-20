@@ -32,6 +32,7 @@ Press **Enter** or **Space** to play. Each button identifies its row, column and
 Use **Home** or **End** to jump to the first or last cell in a row.
 Hold **Ctrl** with either key to reach the first or last cell of the board.
 The status announces the last move, next player or winning line in French.
+The three cells on that line also have an accessible description of the win.
 After a win or draw, press **Tab** to reach **Recommencer**.
 Press **Shift+Tab** to return to the first cell. Use the arrow keys to review the final board without changing the score.
 

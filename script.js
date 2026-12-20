@@ -67,6 +67,9 @@ function play(index) {
   if (win) {
     promptLabel.textContent = "Victoire de";
     notice.textContent = player === "X" ? "L’Empire contre-attaque !" : "La Rébellion a gagné !";
+    for (const index of win) {
+      cells[index].setAttribute("aria-description", "Alignement gagnant de " + player + ".");
+    }
     const [a, b] = win;
     const direction = b - a === 1 ? "ligne " + (a / 3 + 1)
       : b - a === 3 ? "colonne " + (a + 1)
@@ -118,6 +121,7 @@ function restart(clearScore) {
   cells.forEach((cell, index) => {
     if (finished) {
       cell.removeAttribute("aria-disabled");
+      cell.removeAttribute("aria-description");
       cell.removeAttribute("tabindex");
     }
     if (marks[index]) {

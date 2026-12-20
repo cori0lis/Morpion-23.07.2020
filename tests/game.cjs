@@ -94,6 +94,11 @@ test('offline play, keyboard navigation and star controls', async t => {
     [0, 1, 2], [3, 4, 5], [6, 7, 8],
     [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]
   ];
+  async function checkWinningCells(line, player) {
+    const descriptions = await cells.evaluateAll(buttons => buttons.map(cell => cell.getAttribute('aria-description')));
+    assert.deepEqual(descriptions, Array.from({ length: 9 }, (_, i) =>
+      line.includes(i) ? 'Alignement gagnant de ' + player + '.' : null));
+  }
   for (const line of lines) {
     const [a, b, c] = line;
     // The first two and last free squares never form a competing line.
@@ -101,10 +106,13 @@ test('offline play, keyboard navigation and star controls', async t => {
     await play([a, free[0], b, free[1], c]);
     assert.match(await status(), /Victoire de X/, 'X on ' + line);
     await score(5, 1);
+    await checkWinningCells(line, 'X');
     await page.locator('#reset').press('Enter');
+    await checkWinningCells([]);
     await play([free[0], a, free[1], b, free[5], c]);
     assert.match(await status(), /Victoire de O/, 'O on ' + line);
     await score(6, 1);
+    await checkWinningCells(line, 'O');
     await page.locator('#reset').press('Enter');
   }
 
