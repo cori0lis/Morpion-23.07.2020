@@ -47,6 +47,23 @@ X starts each round. Only a win or draw increases the round count.
 Restart twice before playing. Verify that both counters stay at zero.
 After a win, try another cell. The result and both counters must stay the same.
 
+## Explain the design
+
+**X owns all four corners. O owns the four edge centers. X plays the center.
+Which line does the game announce? Why would a draw rule based only on the move count fail?**
+
+<details>
+<summary>Check your reasoning</summary>
+
+X completes both diagonals. [winningLine](rules.js) uses `find()` to return the first match,
+the diagonal from top left to bottom right. This gives one announcement but omits the other line.
+[play](script.js) checks for a win before declaring a draw on move nine.
+
+Start a fresh game. Number the cells 1 through 9 from left to right, then top to bottom.
+Play `1, 2, 3, 4, 7, 6, 9, 8, 5`. Expect one completed round and **diagonale descendante**.
+
+</details>
+
 ## Run the browser tests
 
 The [tests](tests/game.cjs) use Node.js and Playwright. They check offline play, keyboard controls, scoring, all winning lines and star motion.
